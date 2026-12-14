@@ -1,0 +1,14 @@
+# Local archives and generated packages
+*.zip
+*.crx
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local environment files
+.env
+.env.*
+!.env.example

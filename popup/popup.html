@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GradTrack</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header class="topbar"><div class="brand-mark">G</div><div><h1>GradTrack</h1><p>KL University academic credits</p></div><span id="connectionStatus" class="pill disconnected">Checking ERP</span><button id="checkConnection" class="status-refresh" type="button" title="Refresh ERP status" aria-label="Refresh ERP status">↻</button></header>
+  <main>
+    <section class="hero"><div class="eyebrow">ACADEMIC CREDIT CATALOGUE</div><h2>Your semesters,<br>all in one place.</h2><p id="message" role="status">Open the ERP Course Handouts page to begin.</p><div class="actions"><button id="scanAll" class="primary">Scan All Semesters</button><button id="cancelScan" class="secondary" disabled>Cancel</button></div><button id="retryFailed" class="text-button retry-button">Retry failed semesters</button><div id="progressTrack" class="progress-track"><div id="progressBar"></div><div class="indeterminate-bar" aria-hidden="true"></div></div><div class="progress-caption"><span id="progressText">0/8 semesters done</span><span id="courseCount">0 courses</span></div></section>
+    <section class="summary"><div><span class="summary-label">TOTAL CREDITS</span><strong id="totalCredits">—</strong></div><div><span class="summary-label">COURSES FOUND</span><strong id="totalCourses">0</strong></div><div class="export-actions"><button id="exportExcel">Excel</button></div></section>
+    <p class="comparison-caveat">Course catalogue credits are not proof of credits earned.</p>
+    <section class="view-switch"><span>Display by</span><div class="segmented-control" role="group" aria-label="Course display mode"><button type="button" class="selected" data-view="semester" aria-pressed="true">Semester View</button><button type="button" data-view="category" aria-pressed="false">Category View</button></div></section>
+    <section class="semester-list" id="semesterList" aria-label="Course catalogue"></section>
+    <footer><span class="privacy-note">Your course catalogue stays on this device and isn’t sent to external services.</span><span class="developer-tag">Developed by Jivitesh</span></footer>
+  </main><script src="../src/classification/categories.js"></script><script src="../src/classification/referenceCourses.js"></script><script src="../src/classification/classifyCourse.js"></script><script src="popup.js"></script>
+</body></html>

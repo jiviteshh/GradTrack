@@ -1,0 +1,71 @@
+(() => {
+  // Course reference evidence is separate from ERP records. A null credit means
+  // the supplied detailed reference did not provide a course credit value.
+  globalThis.GradTrackReferenceCourses = [
+    { code:"CRTCODL1V1", name:"CAMPUS RECRUITMENT: LOGIC BUILDING SKILLS TRAINING", category:"AUC", subcategory:"AUC-CAREER", credits:0 },
+    { code:"CRTCODL1V2", name:"CAMPUS RECRUITMENT: LOGIC BUILDING SKILLS TRAINING", category:"AUC", subcategory:"AUC-CAREER", credits:0 },
+    { code:"CRTVQRL1V2", name:"CAMPUS RECRUITMENT: VERBAL APTITUDE TRAINING", category:"AUC", subcategory:"AUC-CAREER", credits:0 },
+    { code:"23UC0008", name:"INDIAN CONSTITUTION", category:"AUC", subcategory:"AUC-CORE", credits:0 },
+    { code:"23UC0009", name:"ECOLOGY AND ENVIRONMENT", category:"AUC", subcategory:"AUC-CORE", credits:2 },
+    { code:"23UC0013", name:"GLOBAL LOGIC BUILDING CONTEST PRACTICUM", category:"AUC", subcategory:"AUC-CORE", credits:0 },
+    { code:"23UC0014", name:"GLOBAL LOGIC BUILDING CONTEST PRACTICUM", category:"AUC", subcategory:"AUC-CORE", credits:0 },
+    { code:"23UC0017", name:"INDIAN KNOWLEDGE SYSTEMS - VEDIC MATHEMATICS", category:"AUC", subcategory:"AUC-CORE", credits:0 },
+    { code:"23UC0032", name:"GLOBAL LOGIC BUILDING CONTEST PRACTICUM", category:"AUC", subcategory:"AUC-CORE", credits:0 },
+    { code:"23UC0035", name:"GLOBAL LOGIC BUILDING CONTEST PRACTICUM", category:"AUC", subcategory:"AUC-CORE", credits:0 },
+
+    { code:"23MT1001", name:"LINEAR ALGEBRA & CALCULUS FOR ENGINEERS", category:"BSC", subcategory:"BSC-CORE", credits:4 },
+    { code:"23MT1002", name:"DISCRETE STRUCTURES", category:"BSC", subcategory:"BSC-CORE", credits:4 },
+    { code:"23MT2004", name:"MATHEMATICAL PROGRAMMING", category:"BSC", subcategory:"BSC-ME-1", credits:4 },
+    { code:"23MT2005", name:"PROBABILITY, STATISTICS AND QUEUEING THEORY", category:"BSC", subcategory:"BSC-ME-2", credits:4 },
+    { code:"23MT2014", name:"THEORY OF COMPUTATION", category:"BSC", subcategory:"BSC-ME-3", credits:4 },
+    { code:"23CS3202", name:"NATURE INSPIRED SOFT COMPUTING", category:"BSC", subcategory:"BSC-SE-1", credits:null },
+
+    { code:"23AD2001O", name:"ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING", category:"ESC", subcategory:"ESC-CORE", credits:4 },
+    { code:"23EC1101", name:"FUNDAMENTALS OF IOT AND SENSORS", category:"ESC", subcategory:"ESC-CORE", credits:5 },
+    { code:"23EC1202", name:"DIGITAL DESIGN AND COMPUTER ARCHITECTURE", category:"ESC", subcategory:"ESC-CORE", credits:4 },
+    { code:"23EC1203", name:"BASIC ELECTRICAL AND ELECTRONIC CIRCUITS", category:"ESC", subcategory:"ESC-CORE", credits:2 },
+    { code:"23ME1103", name:"DESIGN TOOL WORKSHOP", category:"ESC", subcategory:"ESC-CORE", credits:2 },
+    { code:"23SC1101", name:"COMPUTATIONAL THINKING FOR STRUCTURED DESIGN", category:"ESC", subcategory:"ESC-CORE", credits:5 },
+    { code:"23SC1202", name:"DATA STRUCTURES", category:"ESC", subcategory:"ESC-CORE", credits:4 },
+    { code:"23SC1203", name:"COMPUTATIONAL THINKING FOR OBJECT-ORIENTED DESIGN", category:"ESC", subcategory:"ESC-CORE", credits:4 },
+
+    { code:"23CS2221F", name:"UX DESIGN", category:"FCC", subcategory:"FC-1", credits:null },
+    { code:"23UC1101", name:"INTEGRATED PROFESSIONAL ENGLISH", category:"HAS", subcategory:"HAS-CORE", credits:2 },
+    { code:"23UC1202", name:"ENGLISH PROFICIENCY", category:"HAS", subcategory:"HAS-CORE", credits:2 },
+    { code:"23UC1203", name:"DESIGN THINKING AND INNOVATION", category:"HAS", subcategory:"HAS-CORE", credits:2 },
+    { code:"23FL3058", name:"JAPANESE LANGUAGE", category:"HAS", subcategory:"HAS-FLE", credits:null },
+    { code:"23MB0001", name:"BASICS OF MARKETING FOR ENGINEERS", category:"HAS", subcategory:"HAS-MGE", credits:4 },
+
+    { code:"OECM0001", name:"ACCOUNTING FOR ENGINEERS", category:"OEC", subcategory:"OE-1", credits:null },
+    { code:"OECM0002", name:"COST ACCOUNTING", category:"OEC", subcategory:"OE-2", credits:null },
+    { code:"23AD2102E", name:"DATABASE MANAGEMENT SYSTEMS", category:"PCC", subcategory:"PCC-CORE", credits:6 },
+    { code:"23CI2001", name:"ADAPTIVE SOFTWARE ENGINEERING", category:"PCC", subcategory:"PCC-CORE", credits:null },
+    { code:"23CS2103A", name:"ADVANCED OBJECT ORIENTED PROGRAMMING", category:"PCC", subcategory:"PCC-CORE", credits:7 },
+    { code:"23CS2104E", name:"OPERATING SYSTEMS", category:"PCC", subcategory:"PCC-CORE", credits:6 },
+    { code:"23CS2205A", name:"DESIGN AND ANALYSIS OF ALGORTHIMS", category:"PCC", subcategory:"PCC-CORE", credits:7 },
+    { code:"23CS4106", name:"DISTRIBUTED COMPUTING", category:"PCC", subcategory:"PCC-CORE", credits:null },
+    { code:"23EC2210R", name:"NETWORK PROTOCOLS AND SECURITY", category:"PCC", subcategory:"PCC-CORE", credits:null },
+
+    { code:"23ACI3101A", name:"GENERATIVE ADVERSARIAL NETWORKS", category:"PEC", subcategory:"PE-1", credits:null },
+    { code:"23ACI3202R", name:"EXPLAINABLE AI AND COMMUNICATIONS", category:"PEC", subcategory:"PE-2", credits:null },
+    { code:"23ACI3303A", name:"FUZZY LOGIC WITH SET THEORY", category:"PEC", subcategory:"PE-3", credits:null },
+    { code:"23ACI3404", name:"HEURISTIC ALGORITHMS", category:"PEC", subcategory:"PE-4", credits:null },
+    { code:"23ACI3507", name:"REINFORCEMENT LEARNING", category:"PEC", subcategory:"PE-5", credits:null },
+    { code:"23IE2040", name:"SOCIAL INTERNSHIP", category:"PRI", subcategory:"PRI-CORE", credits:null },
+    { code:"23IE3041", name:"TECHNICAL INTERNSHIP", category:"PRI", subcategory:"PRI-CORE", credits:null },
+    { code:"23IE4053A", name:"ENGINEERING CAPSTONE PROJECT - 1", category:"PRI", subcategory:"PRI-CORE", credits:null },
+
+    { code:"23SDCS11R", name:"LINUX ADMINISTRATION & AUTOMATION", category:"SDC", subcategory:"SDP-1", credits:2 },
+    { code:"23SDCS12A", name:"FULL STACK APPLICATION DEVELOPMENT", category:"SDC", subcategory:"SDP-2", credits:4 },
+    { code:"23SDCS13A", name:"CI/CD AND CLOUD DEVOPS", category:"SDC", subcategory:"SDP-3", credits:4 },
+    { code:"23SDCS07A", name:"CLOUD BASED AI/ML SPECIALITY", category:"SDC", subcategory:"SDP-4", credits:null },
+    { code:"22UC0021", name:"SOCIAL IMMERSIVE LEARNING", category:"SIL", subcategory:"SIL-CORE", credits:1 },
+    { code:"22UC0022", name:"SOCIAL IMMERSIVE LEARNING", category:"SIL", subcategory:"SIL-CORE", credits:1 },
+    { code:"22UC0023", name:"SOCIAL IMMERSIVE LEARNING", category:"SIL", subcategory:"SIL-CORE", credits:1 },
+    { code:"23CC3047", name:"MICROSOFT CERTIFIED AZURE AI ENGINEER ASSOCIATE", category:"VAC", subcategory:"VAC-CERT", credits:null },
+    { code:"23CC3050", name:"MICROSOFT CERTIFIED : AZURE FUNDAMENTALS (AZ-900)", category:"VAC", subcategory:"VAC-CERT", credits:null },
+    { code:"23CC3107", name:"MONGODB ASSOCIATE DATABASE ADMINISTRATOR EXAM-C100DBA", category:"VAC", subcategory:"VAC-CERT", credits:null },
+    { code:"23UC1202L", name:"LINGUA SKILLS CERTIFICATION", category:"VAC", subcategory:"VAC-CERT", credits:0 },
+    { code:"23SP2116", name:"YOGA", category:"VAC", subcategory:"VAC-SPORTS", credits:null }
+  ];
+})();
