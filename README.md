@@ -1,3 +1,6 @@
+<div align="center">
+
+<img src="logo.png" width="120" alt="GradTrack Logo">
 
 # GradTrack – KL University
 
