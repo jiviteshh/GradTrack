@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.png" width="120" alt="GradTrack Logo">
+<img src="assets/logo.png" width="120" alt="GradTrack Logo">
 
 # GradTrack – KL University
 
@@ -29,13 +29,13 @@ It creates a semester-wise course and credit catalogue. You can also view course
 ### Semester wise view
 
 <p align="center">
-  <img src="dashboard.png" width="350" alt="GradTrack Dashboard">
+  <img src="assets/dashboard.png" width="350" alt="GradTrack Dashboard">
 </p>
 
 ### Category and Grad Requirement comaparison
 
 <p align="center">
-  <img src="course-catalogue.png" width="350" alt="GradTrack Course Catalogue">
+  <img src="assets/course-catalogue.png" width="350" alt="GradTrack Course Catalogue">
 </p>
 
 ## Requirements
@@ -158,8 +158,8 @@ The updated version will be loaded.
 GradTrack/
 ├── manifest.json
 ├── README.md
-├── logo.png
 ├── assets/
+│   ├── logo.png
 │   ├── dashboard.png
 │   └── course-catalogue.png
 ├── src/
