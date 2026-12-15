@@ -11,13 +11,6 @@
     if (!byName.has(key)) byName.set(key, []);
     byName.get(key).push(item);
   }
-  const creditConflicts = new Map([
-    ["OPERATING SYSTEMS", "The detailed reference lists 6 credits; ERP lists a different value."],
-    ["DATABASE MANAGEMENT SYSTEMS", "The detailed reference lists 6 credits; ERP lists a different value."],
-    ["DESIGN AND ANALYSIS OF ALGORTHIMS", "The detailed reference lists 7 credits; ERP lists a different value."],
-    ["LINUX ADMINISTRATION AND AUTOMATION", "The detailed reference lists 2 credits; ERP lists a different value."],
-    ["ECOLOGY AND ENVIRONMENT", "The detailed reference lists 2 credits; ERP lists a different value."]
-  ]);
   const distance = (a, b) => {
     const row = Array.from({ length: b.length + 1 }, (_, index) => index);
     for (let i = 1; i <= a.length; i++) {
@@ -48,8 +41,8 @@
           status = "MATCHED"; matchMethod = "NAME_MATCH_REGULAR_ADVANCED_VARIANT";
           reason = "Course title matches; the R and A suffixes identify regular and advanced variants, so their credits are not compared.";
         } else {
-          status = "REVIEW"; matchMethod = "EXACT_NAME_CODE_DIFFERENCE";
-          reason = exactNameCandidates.length > 1 ? "Course name matches; the ERP course code is not among the reference codes." : "Course name matches, but the ERP course code differs from the reference.";
+          status = "MATCHED"; matchMethod = "EXACT_NAME_ERP_RECORD_AUTHORITATIVE";
+          reason = "Course title matches reference entries for a single category. ERP course code and credits are retained as extracted.";
         }
       }
     } else if (name) {
@@ -59,13 +52,9 @@
       }
     }
 
-    let hasCreditDiscrepancy = false;
-    if (reference) {
-      const conflict = creditConflicts.get(normalize(course.courseName));
-      const isVariant = isRegularAdvancedVariant(code, reference.code);
-      hasCreditDiscrepancy = !isVariant && reference.credits !== null && erpCredit !== null && Number.isFinite(erpCredit) && erpCredit !== reference.credits;
-      if (hasCreditDiscrepancy) { status = "REVIEW"; reason = conflict || `ERP credits (${erpCredit}) differ from reference credits (${reference.credits}).`; }
-    }
+    // ERP-extracted credits are the displayed source of truth. Reference credit
+    // values may be stale, so they must not downgrade an otherwise supported match.
+    const hasCreditDiscrepancy = false;
     const globalCertification = code.includes("CC");
     const openElectiveCodeRule = code.includes("OEEE");
     const projectInternshipRule = /\b(CAPSTONE|INDUSTRIAL\s+INTERNSHIP|PRACTICE\s+SCHOOL)\b/.test(name);
