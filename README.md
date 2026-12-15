@@ -29,13 +29,13 @@ It creates a semester-wise course and credit catalogue. You can also view course
 ### Semester wise view
 
 <p align="center">
-  <img src="assets/dashboard.png" width="750" alt="GradTrack Dashboard">
+  <img src="dashboard.png" width="750" alt="GradTrack Dashboard">
 </p>
 
 ### Category and Grad Requirement comaparison
 
 <p align="center">
-  <img src="assets/course-catalogue.png" width="750" alt="GradTrack Course Catalogue">
+  <img src="course-catalogue.png" width="750" alt="GradTrack Course Catalogue">
 </p>
 
 ## Requirements
