@@ -4,6 +4,8 @@
 
 # GradTrack – KL University
 
+**Your academic credits, organised in one place.**
+
 </div>
 
 GradTrack is a Chrome and Chromium browser extension that collects course names, course codes, and credits from the KL University ERP.
@@ -11,6 +13,30 @@ GradTrack is a Chrome and Chromium browser extension that collects course names,
 It creates a semester-wise course and credit catalogue. You can also view courses by graduation requirement category and download the catalogue as an Excel workbook.
 
 > **Note:** GradTrack reads information available in the ERP. Category names and catalogue credit totals are for reference only. They do not confirm that you have earned those credits or completed your graduation requirements. Always confirm your graduation requirements and earned credits with your department.
+
+## Features
+
+- **Scan All Semesters:** Collect course information across available academic years and semesters.
+- **Semester-wise View:** Organise courses by academic year and semester.
+- **Category-wise View:** Group courses by graduation requirement categories.
+- **Credit Summary:** View course counts and catalogue credit totals.
+- **Excel Export:** Download your course catalogue as an Excel workbook.
+- **Local Storage:** Save your scanned catalogue in your browser.
+- **Scan Progress:** Monitor scanning progress and retry failed semesters.
+
+## Screenshots
+
+### Dashboard
+
+<p align="center">
+  <img src="assets/dashboard.png" width="750" alt="GradTrack Dashboard">
+</p>
+
+### Course Catalogue
+
+<p align="center">
+  <img src="assets/course-catalogue.png" width="750" alt="GradTrack Course Catalogue">
+</p>
 
 ## Requirements
 
@@ -21,15 +47,15 @@ Before installing GradTrack, make sure you have:
 - Access to the [KL University ERP](https://newerp.kluniversity.in/).
 - Access to course handout details in the ERP so GradTrack can read course credits.
 
-## Install GradTrack
+## Installation
 
 ### Step 1: Download GradTrack
 
-1. Open [GradTrack on GitHub](https://github.com/jiviteshh/GradTrack).
+1. Open the [GradTrack GitHub Repository](https://github.com/jiviteshh/GradTrack).
 2. Click **Code → Download ZIP**.
 3. Extract the downloaded ZIP file.
 
-You can also download the project using Git:
+Alternatively, clone the repository using Git:
 
 ```sh
 git clone https://github.com/jiviteshh/GradTrack.git
@@ -38,22 +64,18 @@ git clone https://github.com/jiviteshh/GradTrack.git
 ### Step 2: Add GradTrack to Chrome
 
 1. Open **Google Chrome**.
-2. Enter this in the address bar:
-
-   `chrome://extensions/`
-
+2. Enter `chrome://extensions/` in the address bar.
 3. Press **Enter**.
-4. At the **top-right**, find **Developer mode**.
-5. Turn **Developer mode ON**.
-6. Click **Load unpacked**.
-7. Select the extracted **GradTrack** folder.
-8. Click **Select Folder**.
-9. **GradTrack – KLU** will be added to Chrome.
-10. Pin GradTrack to your browser toolbar if you want quick access.
+4. Enable **Developer mode** at the top-right.
+5. Click **Load unpacked**.
+6. Select the extracted **GradTrack** folder containing `manifest.json`.
+7. Click **Select Folder**.
+8. GradTrack will be added to Chrome.
+9. Pin GradTrack to your browser toolbar for quick access.
 
-**Important:** Select the inner `GradTrack` folder that contains `manifest.json`. Do not select the ZIP file or an outer folder that does not contain `manifest.json`.
+**Important:** Select the folder containing `manifest.json`, not the ZIP file or an outer folder.
 
-For other Chromium browsers, open their extensions page and follow the same installation steps.
+For other Chromium browsers, open their extensions page and follow the same steps.
 
 ## How to Use GradTrack
 
@@ -67,90 +89,89 @@ For other Chromium browsers, open their extensions page and follow the same inst
 
 1. Click the **GradTrack** icon in your browser toolbar.
 2. The GradTrack side panel will open.
-3. Check the ERP connection status shown in the panel.
-4. If the ERP session is not detected, click the **Refresh Status** button beside the ERP status.
+3. Check the ERP connection status.
+4. If the session is not detected, click **Refresh Status**.
 
 ### Step 3: Scan Your Semesters
 
-1. Click **Scan All Semesters**.
-2. GradTrack will look for the **Course Handouts** section in your logged-in ERP.
-3. It will scan the available academic years and semesters.
-4. Follow the progress bar to see how many semesters have been completed.
+1. Navigate to **Course Handouts** in the ERP.
+2. Open GradTrack.
+3. Click **Scan All Semesters**.
+4. Wait for the scan to complete.
 
-Keep the ERP tab open while the scan is running.
+Keep the ERP tab open while scanning.
 
-### Step 4: View Your Courses and Credits
+### Step 4: Explore Your Catalogue
 
-After scanning is complete, you can:
+After scanning, you can:
 
 - View courses semester by semester.
 - Expand or collapse individual semesters.
 - Switch between **Semester View** and **Category View**.
-- Check course names, course codes, and credits.
-- Review the catalogue grouped by graduation requirement categories.
+- Check course names, codes, and credits.
+- Review graduation requirement categories.
 
-### Step 5: Download Your Excel Workbook
+### Step 5: Export Your Catalogue
 
 1. Click the **Excel** button.
-2. GradTrack will generate an Excel workbook containing your semester-wise course catalogue.
-3. The workbook will be downloaded to your device.
+2. GradTrack generates an Excel workbook.
+3. The workbook is downloaded to your device.
 
-## What If a Semester Scan Fails?
+## Troubleshooting
 
-If a semester cannot be scanned:
+If a semester scan fails:
 
-1. Click **Retry Failed Semesters** to try scanning the failed semesters again.
-2. Make sure the ERP tab is still open and you are signed in.
-3. If GradTrack cannot find the Course Handouts section, open that section manually in the ERP and try again.
-4. If a particular course handout cannot be found, open it directly in the ERP and retry.
+1. Click **Retry Failed Semesters**.
+2. Make sure the ERP tab is open and you are signed in.
+3. If Course Handouts is not detected, open it manually in the ERP and retry.
+4. If a course handout cannot be found, open it directly in the ERP and retry.
 
-Some courses may not display their credits in a format GradTrack can read. In such cases, check the course handout directly in the ERP.
+Some courses may not display credits in a format GradTrack can read. Check those course handouts directly in the ERP.
 
 ## Data and Privacy
 
 GradTrack is designed to keep your catalogue data on your device.
 
-- The extension accesses pages only on `newerp.kluniversity.in`.
-- Course information extracted from the ERP is saved in Chrome's local extension storage.
-- Your saved catalogue remains available when you close and reopen the GradTrack panel.
-- GradTrack does not send your course catalogue to any external service.
-- Excel files are generated directly in your browser and downloaded to your device.
-- Your ERP password and session details should never be shared with anyone.
-- Removing the extension or clearing its stored data will remove the locally saved catalogue.
+- The extension accesses pages on `newerp.kluniversity.in`.
+- Extracted course information is saved in Chrome's local extension storage.
+- Your catalogue remains available when you reopen GradTrack.
+- GradTrack does not send your course catalogue to external services.
+- Excel files are generated locally in your browser.
+- Your ERP password is not required by GradTrack.
+- Removing the extension or clearing its stored data removes the locally saved catalogue.
 
-## How to Update GradTrack
+## Updating GradTrack
 
-If you installed GradTrack manually from GitHub, follow these steps whenever a new version is available:
+If you installed GradTrack manually from GitHub:
 
-1. Open the [GradTrack GitHub repository](https://github.com/jiviteshh/GradTrack).
-2. Download the latest ZIP file or pull the latest changes if you cloned the repository.
-3. Extract the updated files if you downloaded the ZIP.
-4. Open `chrome://extensions/`.
-5. Find the **GradTrack – KLU** extension.
-6. Click the **Reload** icon on the extension card.
+1. Download the latest ZIP from the [GradTrack GitHub Repository](https://github.com/jiviteshh/GradTrack).
+2. Extract the updated files.
+3. Open `chrome://extensions/`.
+4. Find **GradTrack**.
+5. Click the **Reload** icon on the extension card.
 
 The updated version will be loaded.
 
-**Note:** This GitHub repository currently provides GradTrack for manual installation. A Chrome Web Store release would be a separate distribution method.
-
 ## Project Structure
-
-The main project files are organised as follows:
 
 ```text
 GradTrack/
 ├── manifest.json
+├── README.md
+├── logo.png
+├── assets/
+│   ├── dashboard.png
+│   └── course-catalogue.png
 ├── src/
 │   ├── background.js
 │   ├── calculator.js
 │   ├── content.js
 │   ├── extractor.js
 │   └── classification/
-├── popup/
-│   ├── popup.html
-│   ├── popup.css
-│   └── popup.js
-└── assets/
+└── popup/
+    ├── popup.html
+    ├── popup.css
+    └── popup.js
 ```
 
 ## Developer
