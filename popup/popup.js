@@ -8,6 +8,30 @@ let currentTabId;
 let saved = { semesters: {} };
 let currentView = "semester";
 const expandedSemesters = new Set();
+const DEFAULT_REQUIREMENT_PROFILE = "regular|no-specialization";
+const Y23_CSE_BASE_REQUIREMENTS = {
+  AUC: 0, HAS: 20, BSC: 32, ESC: 30, PCC: 28, FCC: 3,
+  PEC: 16, SDC: 6, PRI: 16, OEC: 9, VAC: 0
+};
+const Y23_CSE_LATERAL_REQUIREMENTS = {
+  AUC: 0, HAS: 12, BSC: 24, ESC: 8, PCC: 23, FCC: 3,
+  PEC: 16, SDC: 6, PRI: 16, OEC: 9, VAC: 0
+};
+const REQUIREMENT_PROFILES = [
+  { id: "regular|no-specialization", label: "B.Tech CSE — No Specialization · Regular", entry: "regular", pathway: "no-specialization", total: 160 },
+  { id: "regular|specialization", label: "B.Tech CSE — With Specialization · Regular", entry: "regular", pathway: "specialization", total: 165 },
+  { id: "regular|honors", label: "B.Tech CSE — Honors · Regular", entry: "regular", pathway: "honors", total: 180 },
+  { id: "regular|honors-specialization", label: "B.Tech CSE — Honors with Specialization · Regular", entry: "regular", pathway: "honors-specialization", total: 190 },
+  { id: "lateral|no-specialization", label: "B.Tech CSE — No Specialization · Lateral Entry", entry: "lateral", pathway: "no-specialization", total: 117 },
+  { id: "lateral|specialization", label: "B.Tech CSE — With Specialization · Lateral Entry", entry: "lateral", pathway: "specialization", total: 122 },
+  { id: "lateral|honors", label: "B.Tech CSE — Honors · Lateral Entry", entry: "lateral", pathway: "honors", total: 137 },
+  { id: "lateral|honors-specialization", label: "B.Tech CSE — Honors with Specialization · Lateral Entry", entry: "lateral", pathway: "honors-specialization", total: 147 }
+];
+const REQUIREMENT_ADDITIONS = {
+  specialization: { PEC: 3, SDC: 2 },
+  honors: { FCC: 8, PCC: 4, SDC: 4, PRI: 4 },
+  "honors-specialization": { FCC: 8, PCC: 4, PEC: 4, SDC: 10, PRI: 4 }
+};
 
 function semesterKey(s) { return `${s.academicYear}|${s.semester}`; }
 function getSemester(s) { return saved.semesters?.[semesterKey(s)] || { ...s, status: "not_scanned", courses: [] }; }
@@ -86,6 +110,28 @@ function renderCategoryView(records) {
     else unclassified.push(record);
   }
   els.list.append(safeText("p", "reference-notice", "Category assignments are based on the data available to us. Confirm them with your department before treating them as 100% certain."));
+  const selectedId = REQUIREMENT_PROFILES.some((profile) => profile.id === saved.requirementProfile) ? saved.requirementProfile : DEFAULT_REQUIREMENT_PROFILE;
+  const selectedProfile = REQUIREMENT_PROFILES.find((profile) => profile.id === selectedId);
+  const selectWrap = document.createElement("label"); selectWrap.className = "pathway-select";
+  selectWrap.append(safeText("span", "pathway-label", "Y23 B.Tech CSE graduation pathway"));
+  const select = document.createElement("select"); select.id = "requirementProfile"; select.setAttribute("aria-label", "Select B.Tech CSE graduation pathway");
+  for (const profile of REQUIREMENT_PROFILES) {
+    const option = document.createElement("option"); option.value = profile.id; option.textContent = profile.label; option.selected = profile.id === selectedId; select.append(option);
+  }
+  select.addEventListener("change", async () => { saved.requirementProfile = select.value; await persist(); render(); });
+  selectWrap.append(select); els.list.append(selectWrap);
+  const targets = { ...(selectedProfile.entry === "lateral" ? Y23_CSE_LATERAL_REQUIREMENTS : Y23_CSE_BASE_REQUIREMENTS) };
+  for (const [categoryId, credits] of Object.entries(REQUIREMENT_ADDITIONS[selectedProfile.pathway] || {})) targets[categoryId] = (targets[categoryId] || 0) + credits;
+  const knownCredits = records.reduce((sum, record) => sum + (record.course.credits !== null && record.course.credits !== undefined && Number.isFinite(Number(record.course.credits)) ? Number(record.course.credits) : 0), 0);
+  const missingCreditCourses = records.filter(({ course }) => course.credits === null || course.credits === undefined || !Number.isFinite(Number(course.credits))).length;
+  const comparison = document.createElement("section"); comparison.className = "pathway-comparison";
+  comparison.append(safeText("span", "pathway-label", "CATALOGUED ERP CREDITS / PATHWAY REQUIREMENT"));
+  comparison.append(safeText("strong", "pathway-total", `${knownCredits} / ${selectedProfile.total} credits`));
+  const remaining = Math.max(0, selectedProfile.total - knownCredits);
+  let comparisonText = knownCredits >= selectedProfile.total ? `${knownCredits - selectedProfile.total} credits above the selected requirement` : `${remaining} credits below the selected requirement`;
+  if (missingCreditCourses) comparisonText += ` · ${missingCreditCourses} course${missingCreditCourses === 1 ? "" : "s"} without extracted credits`;
+  comparison.append(safeText("span", "pathway-delta", comparisonText));
+  els.list.append(comparison);
   for (const category of GradTrackCategories) {
     const courses = byCategory.get(category.id); const reviewCount = courses.filter((r) => r.classification.status === "REVIEW").length;
     const total = sumCredits(courses.map((r) => r.course));
@@ -94,12 +140,12 @@ function renderCategoryView(records) {
     const id = `category-content-${category.id}`; button.setAttribute("aria-controls", id);
     const left = document.createElement("span"); left.className = "category-heading"; left.append(safeText("strong", "category-name", category.name), safeText("small", "category-id", category.id));
     const meta = document.createElement("span"); meta.className = "category-meta"; meta.append(safeText("span", "category-count", `${courses.length} courses`), safeText("span", "category-total", `${total} ERP credits`));
+    if (Object.hasOwn(targets, category.id)) meta.append(safeText("span", "category-requirement", `${total} / ${targets[category.id]} required credits`));
     if (reviewCount) meta.append(safeText("span", "review-count", `${reviewCount} review`));
     button.append(left, meta, safeText("span", "expand-arrow", "⌄"));
     const body = document.createElement("div"); body.className = "category-body"; body.id = id; body.hidden = true;
     if (!courses.length) body.append(safeText("div", "empty", "No catalogue courses matched this category."));
     else courses.forEach((record) => body.append(courseCard(record)));
-    if (category.discrepancy) body.append(safeText("p", "reference-notice", category.discrepancy));
     section.append(button, body); els.list.append(section);
   }
   const section = document.createElement("section"); section.className = "semester unclassified-section";

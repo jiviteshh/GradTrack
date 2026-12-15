@@ -7,3 +7,11 @@
 .segmented-control button{font-family:inherit;font-size:10px;font-weight:600}
 .progress-track{position:relative}.progress-track>.indeterminate-bar{position:absolute;top:0;bottom:0;left:0;width:34%;border-radius:9px;background:linear-gradient(90deg,transparent,#d9ff9f 48%,transparent);opacity:0;transform:translateX(-110%);pointer-events:none}.progress-track.busy>.indeterminate-bar{opacity:1;animation:gradtrack-scan 1.25s ease-in-out infinite}@keyframes gradtrack-scan{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
 #message{color:#ffd166;background:#2b2414;border-left:3px solid #ffd166;border-radius:6px;padding:7px 9px;font-weight:650;line-height:1.4}.pill.disconnected{color:#ffaaa5;background:#3b1e20}
+.pathway-select{display:flex;flex-direction:column;gap:5px;margin:8px 0;color:#aeb7c6;font-size:10px}
+.pathway-select select{width:100%;padding:9px 10px;border:1px solid #343a47;border-radius:7px;background:#171b24;color:var(--text);font:inherit}
+.pathway-select select:focus{outline:1px solid var(--accent)}
+.pathway-comparison{display:flex;flex-direction:column;gap:3px;padding:10px 11px;margin:8px 0;border:1px solid #343a47;border-radius:8px;background:#141922}
+.pathway-label{color:#939bab;font-size:9px;font-weight:700;letter-spacing:.35px}
+.pathway-total{font-size:17px;color:var(--accent)}
+.pathway-delta{font-size:10px;color:#c1c8d4}
+.category-requirement{color:#c6d99f;font-size:9px}
