@@ -12,6 +12,8 @@ GradTrack is a Chrome and Chromium browser extension that collects course names,
 
 It creates a semester-wise course and credit catalogue. You can also view courses by graduation requirement category and download the catalogue as an Excel workbook.
 
+**Edge-Extension Link** - https://microsoftedge.microsoft.com/addons/detail/gradtrack-klu/igcgjdmjkgbkipenficdihomieljbgfa
+
 > **Note:** GradTrack reads information available in the ERP. Category names and catalogue credit totals are for reference only. They do not confirm that you have earned those credits or completed your graduation requirements. Always confirm your graduation requirements and earned credits with your department.
 
 ## Features
